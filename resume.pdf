@@ -1,0 +1,27 @@
+import base64
+from email.mime.multipart import MIMEMultipart
+from email.mime.text import MIMEText
+from email.mime.application import MIMEApplication
+
+def send_email(service, to_email, job_title, resume_path):
+    msg = MIMEMultipart()
+    msg['to'] = to_email
+    msg['subject'] = f"Application for {Front end developer} Position"
+
+    body = f"""Dear Hiring Manager,
+
+I came across your recent post regarding the {Front end developer} opening and would like to submit my application. Please find my resume attached.
+
+Looking forward to your response.
+
+Best regards,
+[Vani Shukla]"""
+    msg.attach(MIMEText(body, 'plain'))
+
+    with open(resume_path, 'rb') as f:
+        attach = MIMEApplication(f.read(), _subtype='pdf')
+        attach.add_header('Content-Disposition', 'attachment', filename='resume.pdf')
+        msg.attach(attach)
+
+    raw = base64.urlsafe_b64encode(msg.as_bytes()).decode()
+    service.users().messages().send(userId='me', body={'raw': raw}).execute()
