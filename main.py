@@ -11,8 +11,6 @@ from email import encoders
 
 load_dotenv()
 
-# ---------------- Helper Functions ----------------
-
 def human_delay():
     delay = random.uniform(2, 4)
     time.sleep(delay)
@@ -49,8 +47,6 @@ def send_email(to_email):
         print(f"Email successfully sent to: {to_email}")
     except Exception as e:
         print(f"Email nahi bhej paye: {e}")
-
-# ---------------- Main Pipeline ----------------
 
 def run_pipeline():
     print("Starting pipeline...")
