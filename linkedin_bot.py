@@ -16,7 +16,7 @@ search_url = "https://www.linkedin.com/search/results/content/?keywords=Java%20D
 driver.get(search_url)
 human_delay()
 
-posts = driver.find_elements(By.CSS_SELECTOR, "div.feed-shared-update-v2")  # inspect karke confirm karo
+posts = driver.find_elements(By.CSS_SELECTOR, "div.feed-shared-update-v2") 
 
 for post in posts:
     text = post.text
